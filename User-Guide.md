@@ -264,9 +264,9 @@ Tests against all key patterns in your ACL rule:
 
 ## Optimization Engine
 
-### Automatic Optimization
+### Automatic Command Optimization
 
-For button-built rules, Redis ACL Builder automatically suggests
+For button-built rules, Redis ACL Builder automatically suggests command
 optimizations.
 
 **Detection:**
@@ -288,6 +288,43 @@ After:  +@hyperloglog (saves 2 terms!)
 - Shown as suggestions for manually-typed rules
 - Dismissible with X button
 
+### Smart Keyspace Pattern Optimization
+
+**Redundancy Detection:**
+
+The optimizer detects redundant keyspace patterns in your ACL rules.
+
+**How It Works:**
+
+1. Extracts all keyspace patterns from your rule (`~*`, `~user:*`, `~cache:*`,
+   etc.)
+2. Analyzes patterns for redundancy using glob-to-regex conversion
+3. Detects universal patterns (`~*` makes all other patterns redundant)
+4. Uses heuristic prefix matching and sample-based testing (95% threshold)
+5. Suggests optimized rule with redundant patterns removed
+
+**Example:**
+
+```text
+Before: +@read ~* ~user:* ~cache:*
+After:  +@read ~* (saves 2 patterns!)
+
+Reason: ~* (all keys) makes ~user:* and ~cache:* redundant
+```
+
+**Pattern Analysis:**
+
+- **Universal Pattern Detection**: `~*` grants access to all keys
+- **Prefix Matching**: `~user:*` covered by `~u*`
+- **Sample Testing**: Generates test keys to verify pattern coverage
+- **Permission Flags**: Handles `%R~`, `%W~`, `%RW~` correctly
+
+**When Shown:**
+
+- Yellow warning message for redundant patterns detected
+- Blue clickable suggestion with optimized rule preview
+- One-click application applies fixes automatically
+
 ### Optimization Strategies
 
 **1. Pure Category:**
@@ -305,6 +342,10 @@ After:  +@hyperloglog (saves 2 terms!)
 **4. Multi-Category Cover:**
 
 - Commands span multiple categories → Best combination
+
+**5. Keyspace Pattern Simplification:**
+
+- Remove redundant patterns → Keep minimal set
 
 ### Manual Optimization
 
@@ -401,15 +442,55 @@ After:  +@hyperloglog (saves 2 terms!)
 **Differences:**
 
 - **Redis 7:** 379 commands, 21 categories
-- **Redis 8:** 488 commands, 29 categories (includes modules)
+- **Redis 8:** 446 commands, 29 categories (includes modules)
 
 **Modules in Redis 8:**
 
-- RediSearch (38 commands)
+- RediSearch (32 commands)
 - RedisJSON (25 commands)
 - TimeSeries (17 commands)
 - Bloom Filters (11 commands)
 - And more...
+
+### Auto-Updates (Desktop App Only)
+
+**Automatic Update Checking:**
+
+- Silent check on app launch (no interruption)
+- Notification badge appears when update available
+- Background download with progress tracking
+- One-click restart to install
+
+**Manual Update Check:**
+
+- Menu: Help → Check for Updates
+- Shows current version vs. latest version
+- Download and install button if update available
+- Or message if already up to date
+
+**Update Process:**
+
+1. App checks for updates on startup (silent)
+2. If update found, blue notification badge appears on "Check for Updates"
+   button
+3. Click button to see update details
+4. Click "Download and Install" to update
+5. Download happens in background with progress window
+6. Click "Restart and Install" when download completes
+7. App restarts and applies update automatically
+
+**Update Logs:**
+
+- Location: `~/Library/Logs/Redis ACL Builder/auto-updater.log` (macOS)
+- Access via: Help → Open Log File
+- Contains detailed update history and troubleshooting info
+
+**Web/Docker Updates:**
+
+- Web app shows "Check for Updates" button (top-left)
+- Click to see if newer version available
+- Follow on-screen instructions to upgrade Docker container or pull latest
+  web app
 
 ---
 

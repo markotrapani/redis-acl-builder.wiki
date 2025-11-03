@@ -12,8 +12,8 @@ deployment methods.
 #### Method 1: DMG Installer (Recommended)
 
 1. **Download the appropriate DMG file:**
-   - **Apple Silicon (M1/M2/M3/M4):** `Redis-ACL-Builder-2.6.0-beta-arm64.dmg`
-   - **Intel Macs:** `Redis-ACL-Builder-2.6.0-beta-x64.dmg`
+   - **Apple Silicon (M1/M2/M3/M4):** `Redis-ACL-Builder-2.7.28-beta-arm64.dmg`
+   - **Intel Macs:** `Redis-ACL-Builder-2.7.28-beta-x64.dmg`
    - **[Download from GitHub
      Releases](https://github.com/markotrapani/redis-acl-builder/releases/latest)**
 
@@ -31,11 +31,11 @@ deployment methods.
 
 ```bash
 # Download the ZIP file for your architecture
-# - Redis-ACL-Builder-2.6.0-beta-arm64.zip (Apple Silicon)
-# - Redis-ACL-Builder-2.6.0-beta-x64.zip (Intel)
+# - Redis-ACL-Builder-2.7.28-beta-arm64.zip (Apple Silicon)
+# - Redis-ACL-Builder-2.7.28-beta-x64.zip (Intel)
 
 # Extract the ZIP
-unzip Redis-ACL-Builder-2.6.0-beta-arm64.zip
+unzip Redis-ACL-Builder-2.7.28-beta-arm64.zip
 
 # Move to Applications
 mv "Redis ACL Builder.app" /Applications/
@@ -72,7 +72,7 @@ xattr -d com.apple.quarantine "/Applications/Redis ACL Builder.app"
 #### Method 1: NSIS Installer (Recommended)
 
 1. **Download the installer:**
-   - `Redis-ACL-Builder-Setup-2.6.0-beta.exe`
+   - `Redis-ACL-Builder-Setup-2.7.28-beta.exe`
    - **[Download from GitHub
      Releases](https://github.com/markotrapani/redis-acl-builder/releases/latest)**
 
@@ -91,10 +91,10 @@ xattr -d com.apple.quarantine "/Applications/Redis ACL Builder.app"
 #### Method 2: Portable ZIP
 
 ```powershell
-# Download Redis-ACL-Builder-2.6.0-beta-win.zip
+# Download Redis-ACL-Builder-2.7.28-beta-win.zip
 
 # Extract to desired location
-Expand-Archive -Path Redis-ACL-Builder-2.6.0-beta-win.zip -DestinationPath "C:\Tools\Redis-ACL-Builder"
+Expand-Archive -Path Redis-ACL-Builder-2.7.28-beta-win.zip -DestinationPath "C:\Tools\Redis-ACL-Builder"
 
 # Run the application
 & "C:\Tools\Redis-ACL-Builder\Redis ACL Builder.exe"
@@ -125,26 +125,26 @@ false positive. You can:
 
 ```bash
 # Download the AppImage
-wget https://github.com/markotrapani/redis-acl-builder/releases/download/v2.6.0-beta/Redis-ACL-Builder-2.6.0-beta.AppImage
+wget https://github.com/markotrapani/redis-acl-builder/releases/download/v2.7.28-beta/Redis-ACL-Builder-2.7.28-beta.AppImage
 
 # Make executable
-chmod +x Redis-ACL-Builder-2.6.0-beta.AppImage
+chmod +x Redis-ACL-Builder-2.7.28-beta.AppImage
 
 # Run the application
-./Redis-ACL-Builder-2.6.0-beta.AppImage
+./Redis-ACL-Builder-2.7.28-beta.AppImage
 
 # Optional: Install to system
-sudo mv Redis-ACL-Builder-2.6.0-beta.AppImage /usr/local/bin/redis-acl-builder
+sudo mv Redis-ACL-Builder-2.7.28-beta.AppImage /usr/local/bin/redis-acl-builder
 ```
 
 #### Method 2: .deb Package (Debian/Ubuntu)
 
 ```bash
 # Download the .deb package
-wget https://github.com/markotrapani/redis-acl-builder/releases/download/v2.6.0-beta/Redis-ACL-Builder_2.6.0-beta_amd64.deb
+wget https://github.com/markotrapani/redis-acl-builder/releases/download/v2.7.28-beta/Redis-ACL-Builder_2.7.28-beta_amd64.deb
 
 # Install the package
-sudo dpkg -i Redis-ACL-Builder_2.6.0-beta_amd64.deb
+sudo dpkg -i Redis-ACL-Builder_2.7.28-beta_amd64.deb
 
 # If missing dependencies:
 sudo apt-get install -f
@@ -230,10 +230,10 @@ docker compose pull && docker compose up -d
 
 ### Available Docker Tags
 
-- **`latest`** - Most recent stable release (currently v2.6.0-beta)
+- **`latest`** - Most recent stable release (currently v2.7.28-beta)
 - **`beta`** - Latest beta release with newest features
-- **`v2.6.0-beta`** - Specific version tag
-- **`v2.4.7-beta`** - Previous stable version
+- **`v2.7.28-beta`** - Specific version tag
+- **`v2.6.0-beta`** - Previous stable version
 
 ### Docker Configuration
 

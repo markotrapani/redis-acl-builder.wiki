@@ -19,7 +19,7 @@ to use.
 
 ### Does it work with Redis 7 and Redis 8?
 
-Yes! You can switch between Redis 7 (379 commands) and Redis 8 (488 commands)
+Yes! You can switch between Redis 7 (379 commands) and Redis 8 (446 commands)
 modes.
 
 ### Does it connect to my Redis server?
@@ -171,6 +171,47 @@ Optimization only triggers when:
 - Optimization actually saves terms
 
 Some rules are already optimal!
+
+### Does the optimizer detect redundant keyspace patterns?
+
+Yes! (Added in v2.6.5-beta)
+
+The optimizer detects redundant keyspace patterns like:
+
+```acl
++@read ~* ~user:* ~cache:*
+```
+
+It will suggest:
+
+```acl
++@read ~* (saves 2 patterns!)
+```
+
+Because `~*` (all keys) makes the other patterns redundant.
+
+### How does auto-update work in the desktop app?
+
+The desktop app includes automatic update functionality:
+
+1. **Silent check on launch** - No interruption if already up to date
+2. **Notification badge** - Blue pulsing badge appears when update available
+3. **Background download** - Progress window shows download status
+4. **One-click install** - Click "Restart and Install" to apply update
+5. **Automatic restart** - App closes, installs update, and reopens
+
+**Manual check:** Help menu → Check for Updates
+
+**Update logs:** Help menu → Open Log File
+
+### Where are auto-update logs stored?
+
+**macOS:** `~/Library/Logs/Redis ACL Builder/auto-updater.log`
+
+Access via: Help → Open Log File (in desktop app)
+
+Logs include update history, download progress, and troubleshooting
+information.
 
 ---
 

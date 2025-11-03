@@ -5,7 +5,7 @@ Redis Access Control List (ACL) rules with real-time command analysis and
 interactive visual feedback.
 
 ![license MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![version](https://img.shields.io/badge/version-2.6.0--beta-green.svg)
+![version](https://img.shields.io/badge/version-2.7.28--beta-green.svg)
 ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Docker-lightgrey.svg)
 ![Redis](https://img.shields.io/badge/Redis-7%20%7C%208-red.svg)
 
@@ -79,7 +79,7 @@ performance without requiring Python installation.
 - ✅ Parse and validate Redis ACL rule syntax with real-time feedback
 - ✅ Test commands and keyspace patterns with dual testing interface
 - ✅ Visualize granted/blocked commands organized by categories
-- ✅ Support for Redis 7 (379 commands) and Redis 8 (488 commands including
+- ✅ Support for Redis 7 (379 commands) and Redis 8 (446 commands including
   modules)
 - ✅ Light/Dark mode theme system with localStorage persistence
 - ✅ Available as web app (Docker/local) and native desktop app (macOS,
@@ -107,19 +107,29 @@ performance without requiring Python installation.
 
 ## 🎯 Latest Release
 
-**Current Version:** v2.6.0-beta
+**Current Version:** v2.7.28-beta
 
-**What's New in v2.6.0-beta:**
+**What's New in v2.7.28-beta:**
 
-- 🎯 **Comprehensive test suite enhancements** - 255 total tests (227 backend
-  - 28 E2E)
-- ⚡ **Redis 8 data accuracy fixes** - Corrected 47 missing @admin commands,
-  45 missing @dangerous commands
-- 📦 **Integration tests** - 10 new tests covering full API workflows
-- 🧪 **Property-based testing** - 12 tests with Hypothesis generating 1000+
-  test cases
-- 📊 **Performance benchmarks** - 11 tests validating sub-millisecond
-  performance
+- ✅ **Auto-Update System Fully Functional** - Progress window close fix
+  eliminates hanging issues
+- 🧹 **Clean Logging** - Flask stderr output properly labeled, persistent logs
+  in `~/Library/Logs/Redis ACL Builder/auto-updater.log`
+- ⚡ **Performance Optimization** - Reduced startup API calls by 80-85% (23 →
+  3-4 calls)
+- 🎨 **UI Polish** - Category organization by type (Data Types vs
+  ACL/Operational sections)
+- 🔍 **Smart Keyspace Optimization** - Intelligent redundancy detection for key
+  patterns
+- 💡 **Enhanced Tooltips** - Improved sizing, wrapping, and positioning for
+  better UX
+
+**Recent Highlights (v2.7.x series):**
+
+- Auto-update testing and debugging (v2.7.20-v2.7.27)
+- Docker update modal UX improvements (v2.7.3-v2.7.13)
+- Version controls UI refinement with flexbox layout (v2.7.11-v2.7.12)
+- Category organization and tooltip improvements (v2.6.3-v2.7.0)
 
 **[View Full Changelog →][releases]**
 
