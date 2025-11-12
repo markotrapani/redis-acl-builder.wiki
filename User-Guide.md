@@ -441,8 +441,8 @@ Reason: ~* (all keys) makes ~user:* and ~cache:* redundant
 
 **Differences:**
 
-- **Redis 7:** 379 commands, 21 categories
-- **Redis 8:** 446 commands, 29 categories (includes modules)
+- **Redis 7:** 379 OSS / 305 ENT commands, 21 categories
+- **Redis 8:** 488 OSS / 440 ENT commands, 29 categories (includes modules)
 
 **Modules in Redis 8:**
 
@@ -451,6 +451,33 @@ Reason: ~* (all keys) makes ~user:* and ~cache:* redundant
 - TimeSeries (17 commands)
 - Bloom Filters (11 commands)
 - And more...
+
+### Enterprise/OSS Mode Toggle (v2.9.0+)
+
+**Switch Between Deployment Types:**
+
+- **OSS Mode (Purple Gradient):** Shows all Redis Open Source commands
+  - Includes cluster, replication, module management
+  - Full Redis OSS command set (Redis 7: 379, Redis 8: 488 commands)
+- **Enterprise Mode (Gold Gradient):** Cloud-restricted command set
+  - "Redis E. X" prefix displays on version label
+  - Excludes dangerous/cluster commands restricted in Redis Enterprise
+  - Reduced command set (Redis 7: 305, Redis 8: 440 commands)
+
+**How It Works:**
+
+1. Toggle switch next to Redis Version selector
+2. Mode persists across sessions (localStorage)
+3. URL parameter support: `?mode=oss` or `?mode=enterprise`
+4. ACL rules preserved when switching modes
+5. Results automatically re-parsed with new command set
+6. Interactive ACL Builder panels update in real-time
+
+**Use Cases:**
+
+- **OSS Mode:** Testing ACLs for self-hosted Redis deployments
+- **Enterprise Mode:** Validating ACLs for Redis Enterprise Cloud
+- Test the same ACL rule against both deployment types
 
 ### Auto-Updates (Desktop App Only)
 

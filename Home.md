@@ -5,7 +5,7 @@ Redis Access Control List (ACL) rules with real-time command analysis and
 interactive visual feedback.
 
 ![license MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![version](https://img.shields.io/badge/version-2.7.28--beta-green.svg)
+![version](https://img.shields.io/badge/version-2.9.0--beta-green.svg)
 ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Docker-lightgrey.svg)
 ![Redis](https://img.shields.io/badge/Redis-7%20%7C%208-red.svg)
 
@@ -107,22 +107,20 @@ performance without requiring Python installation.
 
 ## 🎯 Latest Release
 
-**Current Version:** v2.7.28-beta
+**Current Version:** v2.9.0-beta
 
-**What's New in v2.7.28-beta:**
+**What's New in v2.9.0-beta:**
 
-- ✅ **Auto-Update System Fully Functional** - Progress window close fix
-  eliminates hanging issues
-- 🧹 **Clean Logging** - Flask stderr output properly labeled, persistent logs
-  in `~/Library/Logs/Redis ACL Builder/auto-updater.log`
-- ⚡ **Performance Optimization** - Reduced startup API calls by 80-85% (23 →
-  3-4 calls)
-- 🎨 **UI Polish** - Category organization by type (Data Types vs
-  ACL/Operational sections)
-- 🔍 **Smart Keyspace Optimization** - Intelligent redundancy detection for key
-  patterns
-- 💡 **Enhanced Tooltips** - Improved sizing, wrapping, and positioning for
-  better UX
+- 🏢 **Enterprise/OSS Mode Toggle** - Switch between Redis deployment types
+  - Purple gradient for OSS mode (all commands)
+  - Gold gradient for Enterprise mode (cloud-restricted commands)
+  - "Redis E. X" prefix displays in Enterprise mode
+  - Dynamic command counts (Redis 7: 379 OSS / 305 ENT, Redis 8: 488 OSS / 440
+    ENT)
+- ✨ **Seamless Mode Switching** - Preserves ACL rules when switching modes
+- 🎨 **UI Consistency** - Mode toggle matches Redis Version toggle styling
+- ✅ **100% Test Coverage** - 42/42 E2E tests passing (14 new mode toggle
+  tests)
 
 **Recent Highlights (v2.7.x series):**
 
