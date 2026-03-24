@@ -5,7 +5,7 @@ Redis Access Control List (ACL) rules with real-time command analysis and
 interactive visual feedback.
 
 ![license MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![version](https://img.shields.io/badge/version-2.9.0--beta-green.svg)
+![version](https://img.shields.io/badge/version-1.0.0-green.svg)
 ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Docker-lightgrey.svg)
 ![Redis](https://img.shields.io/badge/Redis-7%20%7C%208-red.svg)
 
@@ -107,27 +107,18 @@ performance without requiring Python installation.
 
 ## 🎯 Latest Release
 
-**Current Version:** v2.9.0-beta
+**Current Version:** v1.0.0 - First Stable Release
 
-**What's New in v2.9.0-beta:**
+**Highlights:**
 
+- 🎉 **First Stable Release** - Production-ready with comprehensive test
+  coverage
 - 🏢 **Enterprise/OSS Mode Toggle** - Switch between Redis deployment types
-  - Purple gradient for OSS mode (all commands)
-  - Gold gradient for Enterprise mode (cloud-restricted commands)
-  - "Redis E. X" prefix displays in Enterprise mode
-  - Dynamic command counts (Redis 7: 379 OSS / 305 ENT, Redis 8: 488 OSS / 440
-    ENT)
-- ✨ **Seamless Mode Switching** - Preserves ACL rules when switching modes
-- 🎨 **UI Consistency** - Mode toggle matches Redis Version toggle styling
-- ✅ **100% Test Coverage** - 42/42 E2E tests passing (14 new mode toggle
-  tests)
-
-**Recent Highlights (v2.7.x series):**
-
-- Auto-update testing and debugging (v2.7.20-v2.7.27)
-- Docker update modal UX improvements (v2.7.3-v2.7.13)
-- Version controls UI refinement with flexbox layout (v2.7.11-v2.7.12)
-- Category organization and tooltip improvements (v2.6.3-v2.7.0)
+  (OSS vs Enterprise command sets)
+- ✅ **100% Test Coverage** - 65/65 E2E tests passing
+- 🖥️ **Multi-Platform Desktop App** - macOS (Intel + Apple Silicon), Windows,
+  Linux with auto-updates
+- 🐳 **Docker Multi-Arch** - AMD64 and ARM64 images on Docker Hub
 
 **[View Full Changelog →][releases]**
 

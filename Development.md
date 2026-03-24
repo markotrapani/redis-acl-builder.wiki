@@ -115,7 +115,7 @@ pytest tests/backend/test_benchmarks.py -v
 
 ```bash
 # Minify CSS and JavaScript
-python3 build_minified.py
+python3 scripts/build_minified.py
 ```
 
 ### Docker Image
@@ -168,8 +168,8 @@ redis-acl-builder/
 │   ├── main.js         # Electron main process
 │   └── preload.js      # Preload script
 ├── tests/              # Test suite
-│   ├── backend/        # Backend tests (227)
-│   └── e2e/            # E2E tests (28)
+│   ├── backend/        # Backend tests (227+)
+│   └── e2e/            # E2E tests (65)
 ├── docs/               # Documentation
 └── scripts/            # Helper scripts
 ```

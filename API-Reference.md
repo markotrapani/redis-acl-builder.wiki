@@ -251,7 +251,7 @@ Health check endpoint.
 ```json
 {
   "status": "healthy",
-  "version": "2.7.28-beta"
+  "version": "1.0.1"
 }
 ```
 

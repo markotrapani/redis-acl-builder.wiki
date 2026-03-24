@@ -174,7 +174,7 @@ Some rules are already optimal!
 
 ### Does the optimizer detect redundant keyspace patterns?
 
-Yes! (Added in v2.6.5-beta)
+Yes!
 
 The optimizer detects redundant keyspace patterns like:
 
